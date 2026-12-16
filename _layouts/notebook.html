@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} | {{ site.data.blog.name | escape }}</title>
+  {% assign page_summary = page.summary | default: page.description %}
+  {% if page_summary %}<meta name="description" content="{{ page_summary | strip_html | escape }}">{% endif %}
+  <link rel="stylesheet" href="{{ '/assets/css/notebook.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#content">{{ site.data.blog.labels.article }}</a>
+  <header class="site-header">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.data.blog.name | escape }}<span>.</span></a>
+    <span class="tagline">{{ site.data.blog.subtitle | escape }}</span>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="eyebrow">{{ site.data.blog.labels.explore | escape }}</p>
+      <nav aria-label="{{ site.data.blog.labels.explore | escape }}">
+        <a class="home-link" href="{{ '/' | relative_url }}">{{ site.data.blog.labels.home | escape }}</a>
+        {% for section in site.data.blog.sections %}
+          {% assign section_posts = site.posts | where: 'section', section.key %}
+          {% assign topics = section_posts | group_by: 'topic' | sort: 'name' %}
+          <div class="nav-section">
+            <a class="section-link" href="{{ section.url | relative_url }}"{% if page.section == section.key %} aria-current="{% if page.layout == 'article' %}location{% else %}page{% endif %}"{% endif %}>{{ section.title | escape }}</a>
+            {% for topic in topics %}
+              {% if topic.name != '' %}
+                <a class="topic-link" href="{{ section.url | relative_url }}#{{ topic.name | slugify }}">{{ topic.name | escape }}</a>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </nav>
+      {% if site.data.blog.code_repository %}<a class="code-link" href="{{ site.data.blog.code_repository | escape }}">{{ site.data.blog.labels.code | escape }}</a>{% endif %}
+    </aside>
+    <main id="content">
+      {{ content }}
+      <footer>{{ site.data.blog.footer | escape }}</footer>
+    </main>
+  </div>
+</body>
+</html>

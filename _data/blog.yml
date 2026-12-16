@@ -1,0 +1,28 @@
+name: "Balaji Kumar Gumpena"
+subtitle: "Software · System Design · AI"
+footer: "Notes on building and understanding software."
+code_repository: "https://github.com/balaji-gumpena/blog-examples"
+labels:
+  explore: "Explore the notebook"
+  home: "Home"
+  code: "Code examples"
+  read: "Read article"
+  empty: "Articles coming soon."
+  example: "Supporting code"
+  example_link: "View code on GitHub"
+  updated: "Updated"
+  summary: "Summary"
+  article: "Article"
+sections:
+  - key: tools
+    title: "Tools"
+    url: "/tools/"
+    description: "Practical notes on Kafka, Apache Flink, and other tools."
+  - key: system-design
+    title: "System Design"
+    url: "/system-design/"
+    description: "Understand indexing, architecture, and design decisions."
+  - key: ai
+    title: "AI"
+    url: "/ai/"
+    description: "Explore MCP, human in the loop, and AI development."

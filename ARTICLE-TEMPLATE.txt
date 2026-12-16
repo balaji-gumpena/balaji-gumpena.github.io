@@ -1,0 +1,30 @@
+Copy this content into a NEW file named:
+_posts/YYYY-MM-DD-your-article-name.md
+Use your publication date, then edit all placeholders below.
+
+---
+layout: article
+title: "Your article title"
+section: ai
+topic: "MCP"
+summary: "One or two sentences describing what the reader will learn."
+permalink: /ai/mcp/your-article-name/
+author: "Balaji Kumar Gumpena"
+# code_url: "https://github.com/balaji-gumpena/blog-examples/tree/main/ai/mcp/your-example"
+---
+
+## Introduction
+
+Write your explanation here.
+
+> **Tip:** Write a helpful tip here.
+
+## Example
+
+```java
+System.out.println("Your code here");
+```
+
+## Summary
+
+Write your closing points here.

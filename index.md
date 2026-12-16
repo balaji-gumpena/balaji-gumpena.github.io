@@ -1,7 +1,5 @@
 ---
-layout: home
-title: Home
+layout: notebook-home
+title: "Technical Notes"
+summary: "Simple explanations, diagrams, and runnable examples."
 ---
-
-Technical articles on tools, system design, and AI,
-with diagrams and runnable code examples.
