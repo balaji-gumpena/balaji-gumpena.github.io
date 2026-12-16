@@ -1,0 +1,7 @@
+title: "Balaji's Technical Blog"
+description: "Simple explanations of tools, system design, and AI."
+url: "https://balaji-gumpena.github.io"
+baseurl: ""
+
+theme: minima
+permalink: /:categories/:title/
