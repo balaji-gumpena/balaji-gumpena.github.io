@@ -2,10 +2,6 @@
 
 Website: https://balaji-gumpena.github.io/
 
-This site uses plain HTML, one shared CSS file, and one shared JavaScript file. There is no Jekyll, Ruby, Markdown conversion, JSON article index, or custom build step. GitHub Pages handles publishing.
-
-Start with [MIGRATION.md](MIGRATION.md) to replace the previous Jekyll setup.
-
 ## Files you normally edit
 
 | File or directory | Purpose |
