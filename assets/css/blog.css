@@ -283,3 +283,58 @@ blockquote { margin: 22px 0; border-left: 3px solid var(--primary); padding: 5px
   }
   .has-reader-controls .header-actions { flex-wrap: wrap; gap: 8px; }
 }
+
+
+/* Reading typography. Screen-only rules preserve the existing print layout.
+   rem values assume the browser's default 16px root size and respect changes
+   to that default. Keep the existing fonts, colours, grid and heading sizes. */
+@media screen {
+  .page-layout {
+    --reader-body-size: 1.125rem; /* 18px */
+    font-size: var(--reader-body-size);
+  }
+  .page-layout .opening-note p { font-size: var(--reader-body-size); }
+  .page-layout .opening-note .disclaimer { font-size: .875rem; }
+
+  /* Give navigation and secondary text enough room to read comfortably. */
+  .contents-links a,
+  .contents-links a.sub-link,
+  .revision-card strong,
+  .revision-card span,
+  .mobile-contents > summary { font-size: .875rem; } /* 14px */
+  .toc-heading, .toc-number { font-size: .75rem; }
+  .page-layout .article-meta,
+  .page-layout .article-breadcrumbs,
+  .page-layout .intro-links,
+  .page-layout .article-footer { font-size: .875rem; }
+  .page-layout .intro-links { flex-wrap: wrap; }
+  .has-reader-controls .header-actions,
+  .has-reader-controls .header-actions button { font-size: .875rem; }
+
+  /* Captions and references remain secondary, but no longer tiny. */
+  .page-layout .cover-figure figcaption,
+  .page-layout .diagram-slot figcaption,
+  .page-layout .article-content .caption,
+  .page-layout .diagram-caption-note,
+  .page-layout .diagram-hint { font-size: .875rem; }
+  .page-layout .cover-figure figcaption { letter-spacing: .04em; }
+  .page-layout #sources { font-size: .9375rem; } /* 15px */
+  .page-layout .source { font-size: .75rem; }
+
+  .page-layout .note,
+  .page-layout .revision-group li,
+  .page-layout table { font-size: 1rem; } /* 16px */
+  .page-layout pre { font-size: .875rem; } /* 14px */
+  .page-layout .code-toolbar { font-size: .75rem; }
+  .page-layout .formula { font-size: 1rem; }
+  .page-layout .formula small { font-size: .875rem; }
+
+  /* In focus mode, keep prose readable while diagrams and code stay wide. */
+  .is-focus-reading .opening-note,
+  .is-focus-reading .article-content p,
+  .is-focus-reading .article-content > section > ul,
+  .is-focus-reading .article-content > section > ol { max-width: 72ch; }
+}
+@media screen and (max-width: 480px) {
+  .page-layout { --reader-body-size: 1.0625rem; } /* 17px */
+}
