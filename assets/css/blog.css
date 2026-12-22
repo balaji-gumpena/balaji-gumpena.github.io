@@ -254,3 +254,32 @@ blockquote { margin: 22px 0; border-left: 3px solid var(--primary); padding: 5px
 .topic-blog-link > span { min-width: 0; }
 
 .topic-panel { scroll-margin-top: 96px; }
+
+
+/* Shared focus reading mode: keep the exit control in the sticky header. */
+.site-header.has-reader-controls { gap: 16px; }
+.has-reader-controls .header-actions { gap: 10px; }
+.header-actions .focus-toggle[aria-pressed="true"] {
+  color: var(--primary);
+  background: var(--accent);
+  border-color: var(--primary);
+}
+@media screen {
+  .is-focus-reading .article-sidebar,
+  .is-focus-reading .mobile-contents { display: none; }
+  .is-focus-reading .page-layout {
+    display: block;
+    max-width: 1120px;
+  }
+}
+@media screen and (max-width: 600px) {
+  .site-header.has-reader-controls {
+    height: auto;
+    min-height: 76px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    row-gap: 6px;
+  }
+  .has-reader-controls .header-actions { flex-wrap: wrap; gap: 8px; }
+}

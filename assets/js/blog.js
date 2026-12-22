@@ -35,6 +35,54 @@
   links.forEach(a => a.addEventListener('click', () => document.querySelector('.mobile-contents')?.removeAttribute('open')));
   document.querySelector('[data-print]')?.addEventListener('click', () => print());
 
+
+  // Add this shared control to every article, including future HTML articles.
+  const header = document.querySelector('.site-header');
+  const actions = header?.querySelector('.header-actions');
+  if (actions) {
+    header.classList.add('has-reader-controls');
+    const focusButton = document.createElement('button');
+    focusButton.type = 'button';
+    focusButton.className = 'focus-toggle';
+    focusButton.textContent = 'Focus reading';
+    focusButton.setAttribute('aria-pressed', 'false');
+    focusButton.setAttribute('aria-label', 'Enter focus reading');
+    const mainId = content.closest('main')?.id;
+    if (mainId) focusButton.setAttribute('aria-controls', mainId);
+    actions.insertBefore(focusButton, actions.querySelector('[data-print]'));
+
+    const setFocusReading = enabled => {
+      // Hold the visible paragraph or heading in place when the text reflows.
+      const headerBottom = header.getBoundingClientRect().bottom;
+      const anchor = [...content.querySelectorAll('h2, h3, h4, p, pre, figure')]
+        .find(element => {
+          const rect = element.getBoundingClientRect();
+          return rect.bottom > headerBottom && rect.top < innerHeight;
+        });
+      const previousTop = anchor?.getBoundingClientRect().top;
+      document.body.classList.toggle('is-focus-reading', enabled);
+      focusButton.textContent = enabled ? 'Exit focus' : 'Focus reading';
+      focusButton.setAttribute('aria-pressed', String(enabled));
+      focusButton.setAttribute('aria-label', enabled ? 'Exit focus reading' : 'Enter focus reading');
+      focusButton.title = enabled ? 'Exit focus reading (Escape)' : 'Hide navigation and widen the article';
+      if (anchor) {
+        scrollBy({ top: anchor.getBoundingClientRect().top - previousTop, behavior: 'instant' });
+      }
+      update();
+    };
+    focusButton.addEventListener('click', () => {
+      setFocusReading(!document.body.classList.contains('is-focus-reading'));
+    });
+    addEventListener('keydown', event => {
+      // Escape closes an open diagram first; a second Escape exits reading mode.
+      if (event.key !== 'Escape' || event.defaultPrevented || document.querySelector('dialog[open]')) return;
+      if (!document.body.classList.contains('is-focus-reading')) return;
+      event.preventDefault();
+      setFocusReading(false);
+      focusButton.focus();
+    });
+  }
+
   const dialog = document.createElement('dialog');
   dialog.className = 'diagram-dialog';
   dialog.setAttribute('aria-labelledby', 'diagram-viewer-title');
