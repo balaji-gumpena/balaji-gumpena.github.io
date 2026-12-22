@@ -290,7 +290,7 @@ blockquote { margin: 22px 0; border-left: 3px solid var(--primary); padding: 5px
    to that default. Keep the existing fonts, colours, grid and heading sizes. */
 @media screen {
   .page-layout {
-    --reader-body-size: 1.125rem; /* 18px */
+    --reader-body-size: 1rem; /* 16px on desktop and phones */
     font-size: var(--reader-body-size);
   }
   .page-layout .opening-note p { font-size: var(--reader-body-size); }
@@ -307,6 +307,28 @@ blockquote { margin: 22px 0; border-left: 3px solid var(--primary); padding: 5px
   .page-layout .article-breadcrumbs,
   .page-layout .intro-links,
   .page-layout .article-footer { font-size: .875rem; }
+  /* Keep section-number badges intact when headings wrap on narrow phones. */
+  .page-layout .section-number {
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+  /* Balance top-of-article labels against the smaller reading text. */
+  .page-layout .article-breadcrumbs {
+    font-size: .9375rem; /* 15px */
+    line-height: 1.5;
+    color: var(--foreground);
+    flex-wrap: wrap;
+  }
+  .page-layout .eyebrow {
+    font-size: .875rem; /* 14px, including on phones */
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: .04em;
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .page-layout .eyebrow-separator { color: var(--muted-foreground); }
   .page-layout .intro-links { flex-wrap: wrap; }
   .has-reader-controls .header-actions,
   .has-reader-controls .header-actions button { font-size: .875rem; }
@@ -334,7 +356,4 @@ blockquote { margin: 22px 0; border-left: 3px solid var(--primary); padding: 5px
   .is-focus-reading .article-content p,
   .is-focus-reading .article-content > section > ul,
   .is-focus-reading .article-content > section > ol { max-width: 72ch; }
-}
-@media screen and (max-width: 480px) {
-  .page-layout { --reader-body-size: 1.0625rem; } /* 17px */
 }
