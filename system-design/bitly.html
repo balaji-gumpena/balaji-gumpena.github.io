@@ -15,26 +15,31 @@
 </head>
 <body>
 <a class="skip-link" href="#article">Skip to article</a>
-<header class="site-header"><a class="site-title" href="../index.html"><span class="title-mark">[</span> Technical notes <span class="title-mark">]</span></a><div class="header-actions"><a href="#quick-revision">Quick revision</a><button type="button" data-print>Print / PDF</button></div><progress class="reading-progress" max="100" value="0" aria-label="Article reading progress"></progress></header>
+<header class="site-header"><a class="site-title" href="../index.html"><span class="title-mark">[</span> Technical notes <span class="title-mark">]</span></a><div class="header-actions"><a href="#quick-revision">Quick Revision</a><button type="button" data-print>Print / PDF</button></div><progress class="reading-progress" max="100" value="0" aria-label="Article reading progress"></progress></header>
 <div class="page-layout" id="top">
-<aside class="article-sidebar"><div class="sidebar-inner"><div class="toc-heading">ON THIS PAGE</div><nav class="contents-links" aria-label="Article contents"><a href="#functional"><span>Functional requirements</span></a><a href="#non-functional"><span>Non-functional requirements</span></a><a href="#questions"><span>Interview questions</span></a><a href="#entities"><span>Core entities</span></a><a href="#apis"><span>APIs</span></a><a href="#hld"><span>High-level design</span></a><a href="#deep-dives"><span>Deep dives</span></a><a href="#code-generation" class="sub-link"><span>Short-code generation</span></a><a href="#allocation" class="sub-link"><span>ID allocation</span></a><a href="#redirects" class="sub-link"><span>Redis performance</span></a><a href="#database-scaling" class="sub-link"><span>Database scaling</span></a><a href="#failures" class="sub-link"><span>Failures and consistency</span></a><a href="#scale" class="sub-link"><span>Server estimates</span></a><a href="#monitoring"><span>Monitoring &amp; autoscaling</span></a><a href="#extensions"><span>Optional extensions</span></a><a href="#final-design"><span>Final design</span></a><a href="#schema" class="sub-link"><span>Minimal table</span></a><a href="#quick-revision"><span>Quick revision</span></a><a href="#sources"><span>Sources</span></a></nav><a class="revision-card" href="#quick-revision"><strong>Short on time?</strong><span>Jump to the quick revision notes.</span></a></div></aside>
-<main id="article"><details class="mobile-contents"><summary>On this page</summary><nav class="contents-links" aria-label="Mobile article contents"><a href="#functional"><span>Functional requirements</span></a><a href="#non-functional"><span>Non-functional requirements</span></a><a href="#questions"><span>Interview questions</span></a><a href="#entities"><span>Core entities</span></a><a href="#apis"><span>APIs</span></a><a href="#hld"><span>High-level design</span></a><a href="#deep-dives"><span>Deep dives</span></a><a href="#code-generation" class="sub-link"><span>Short-code generation</span></a><a href="#allocation" class="sub-link"><span>ID allocation</span></a><a href="#redirects" class="sub-link"><span>Redis performance</span></a><a href="#database-scaling" class="sub-link"><span>Database scaling</span></a><a href="#failures" class="sub-link"><span>Failures and consistency</span></a><a href="#scale" class="sub-link"><span>Server estimates</span></a><a href="#monitoring"><span>Monitoring &amp; autoscaling</span></a><a href="#extensions"><span>Optional extensions</span></a><a href="#final-design"><span>Final design</span></a><a href="#schema" class="sub-link"><span>Minimal table</span></a><a href="#quick-revision"><span>Quick revision</span></a><a href="#sources"><span>Sources</span></a></nav></details>
+<aside class="article-sidebar"><div class="sidebar-inner"><div class="toc-heading">ON THIS PAGE</div><nav class="contents-links" aria-label="Article contents"><a href="#functional"><span>Functional requirements</span></a><a href="#non-functional"><span>Non-functional requirements</span></a><a href="#questions"><span>Interview questions</span></a><a href="#entities"><span>Core entities</span></a><a href="#apis"><span>APIs</span></a><a href="#hld"><span>High-level design</span></a><a href="#deep-dives"><span>Deep Dives</span></a><a href="#code-generation" class="sub-link"><span>Short-code generation</span></a><a href="#allocation" class="sub-link"><span>ID allocation</span></a><a href="#redirects" class="sub-link"><span>Redis performance</span></a><a href="#database-scaling" class="sub-link"><span>Database scaling</span></a><a href="#failures" class="sub-link"><span>Failures and consistency</span></a><a href="#scale" class="sub-link"><span>Server estimates</span></a><a href="#monitoring"><span>Monitoring &amp; autoscaling</span></a><a href="#extensions"><span>Optional extensions</span></a><a href="#final-design"><span>Final design</span></a><a href="#schema" class="sub-link"><span>Minimal table</span></a><a href="#quick-revision"><span>Quick Revision</span></a><a href="#sources"><span>Sources</span></a></nav><a class="revision-card" href="#quick-revision"><strong>Short on time?</strong><span>Jump to the quick revision notes.</span></a></div></aside>
+<main id="article"><details class="mobile-contents"><summary>On this page</summary><nav class="contents-links" aria-label="Mobile article contents"><a href="#functional"><span>Functional requirements</span></a><a href="#non-functional"><span>Non-functional requirements</span></a><a href="#questions"><span>Interview questions</span></a><a href="#entities"><span>Core entities</span></a><a href="#apis"><span>APIs</span></a><a href="#hld"><span>High-level design</span></a><a href="#deep-dives"><span>Deep Dives</span></a><a href="#code-generation" class="sub-link"><span>Short-code generation</span></a><a href="#allocation" class="sub-link"><span>ID allocation</span></a><a href="#redirects" class="sub-link"><span>Redis performance</span></a><a href="#database-scaling" class="sub-link"><span>Database scaling</span></a><a href="#failures" class="sub-link"><span>Failures and consistency</span></a><a href="#scale" class="sub-link"><span>Server estimates</span></a><a href="#monitoring"><span>Monitoring &amp; autoscaling</span></a><a href="#extensions"><span>Optional extensions</span></a><a href="#final-design"><span>Final design</span></a><a href="#schema" class="sub-link"><span>Minimal table</span></a><a href="#quick-revision"><span>Quick Revision</span></a><a href="#sources"><span>Sources</span></a></nav></details>
 <article><nav class="article-breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">All topics</a><span>/</span><span>System Design</span></nav>
-<header class="article-intro"><div class="eyebrow"><span class="category-dot"></span>SYSTEM DESIGN<span class="eyebrow-separator">/</span>URL SHORTENER</div><h1>Designing Bitly<span class="heading-period">.</span></h1><p class="article-subtitle">A URL shortener, from requirements to trade-offs.</p><div class="article-meta"><span>18 min read</span><span class="meta-dot">·</span><span>12 sections</span></div><div class="intro-links"><a href="#functional">Start reading ↓</a><a href="#quick-revision">Quick revision ↗</a></div></header>
-<figure class="cover-figure"><img src="../assets/images/bitly-cover.webp" alt="Illustration of a long destination URL being converted into a short URL" width="1344" height="756" fetchpriority="high"><figcaption>ONE LONG URL. ONE SHORT CODE. A LOT OF DESIGN DECISIONS.</figcaption></figure>
-<div class="opening-note"><p>A URL shortener stores a <strong>short code → destination URL</strong> mapping. We need to generate unique codes, save mappings durably, and resolve them quickly.</p><p class="disclaimer">This example explores how to design a service like Bitly in an interview.</p></div>
+<header class="article-intro"><div class="eyebrow"><span class="category-dot"></span>SYSTEM DESIGN<span class="eyebrow-separator">/</span>URL SHORTENER</div><h1>Designing Bitly<span class="heading-period">.</span></h1><p class="article-subtitle">A URL shortener, from requirements to trade-offs.</p><div class="article-meta"><span>18 min read</span><span class="meta-dot">·</span><span>12 sections</span></div><div class="intro-links"><a href="#functional">Start reading ↓</a><a href="#quick-revision">Quick Revision ↗</a></div></header>
+<figure class="cover-figure"><img src="../assets/images/bitly-cover.webp" alt="Illustration of a long destination URL being converted into a short URL" width="1344" height="756" fetchpriority="high"></figure>
+<div class="opening-note"><p>When someone opens <code>sho.rt/aB3dE7x</code>, how does the service find the right destination in milliseconds? Let’s design a URL shortener that creates unique codes and handles 100,000 redirects per second.</p></div>
 <div class="article-content"><section id="functional"><h2><span class="section-number">01</span><span>Functional requirements</span><a class="heading-anchor" href="#functional" aria-label="Link to Functional requirements">#</a></h2>
 <ul><li>Users should be able to shorten a long URL.</li><li>Users should be redirected to the original destination when they open the short URL.</li></ul>
 </section><section id="non-functional"><h2><span class="section-number">02</span><span>Non-functional requirements</span><a class="heading-anchor" href="#non-functional" aria-label="Link to Non-functional requirements">#</a></h2>
-<ul><li><strong>Scale:</strong> support a sample average of <strong>1,000 new links/second</strong> and <strong>100,000 redirects/second</strong>. Plan capacity for five years.</li>
-<li><strong>Low latency:</strong> return at least 99% of redirect responses within <strong>100 ms</strong>. This excludes loading the destination website.</li>
-<li><strong>Availability:</strong> target <strong>99.99% redirect availability</strong>. Prioritise keeping existing short links accessible during failures.</li>
-<li><strong>Uniqueness:</strong> never assign the same short code to different destinations. If uniqueness cannot be guaranteed, delay or reject the affected creation requests.</li>
-<li><strong>Durability</strong> — A link should survive a database server failure once we confirm its creation.</li></ul>
+<ul>
+<li><strong>Scale</strong> — Support for 1,000 new links and 100,000 redirects per second on average over five years.</li>
+<li><strong>Low latency</strong> — Return 99% of redirects within 100 ms, excluding the destination page load.</li>
+<li><strong>Availability</strong> — Aim for 99.99% redirect availability.</li>
+<li><strong>Uniqueness</strong> — Assign each short code only once.</li>
+<li><strong>Durability</strong> — Once we confirm a link, it should survive a database server failure.</li>
+</ul>
 </section><section id="questions"><h2><span class="section-number">03</span><span>Interview clarification questions</span><a class="heading-anchor" href="#questions" aria-label="Link to Interview clarification questions">#</a></h2>
-<h3>Functional</h3><ul><li><strong>Can users change a link’s destination?</strong> This determines whether mappings need an update API and cache refresh.</li><li><strong>Can links expire or be deleted?</strong> This affects validity checks, cleanup, and cache invalidation.</li><li><strong>Can users choose custom aliases?</strong> Validate the alias and let the database accept it only if no other mapping owns it.</li></ul>
-<h3>Non-functional</h3><ul><li><strong>What average and peak traffic, redirect latency, and availability should we support?</strong> These guide scaling and caching.</li><li><strong>If updates or deletion are supported, must they take effect immediately?</strong> This determines whether temporarily stale mappings are acceptable.</li></ul>
-<div class="note scope"><p>For this example, links keep their original destination and stay active. Each submission gets a new code, even when the URL is the same. We’ll cover aliases, updates, expiry, deletion and analytics as optional features.</p></div>
+<ul>
+<li>Can users choose a code, change the destination, delete a link or set an expiry date?</li>
+<li>How quickly must changes reach everyone? Do we need click counts?</li>
+<li>What are the peak creation and redirect rates?</li>
+</ul>
+<p>For this example, each submission gets a new public link, even for the same URL. Links stay active and keep their original destination. We’ll cover optional features later.</p>
 </section><section id="entities"><h2><span class="section-number">04</span><span>Core entities</span><a class="heading-anchor" href="#entities" aria-label="Link to Core entities">#</a></h2>
 <p>Core entities are the nouns in our requirements. We’ll decide which fields to store once we know how requests work.</p>
 <ul><li><strong>URL mapping</strong> — connects a short code to its original URL.</li>
@@ -43,12 +48,14 @@
 <h3>Create a short URL</h3>
 <div class="code-block"><div class="code-toolbar"><span>HTTP</span><button aria-label="Copy code block 1" data-copy="0" type="button">Copy</button></div><pre><code>POST /api/links
 Content-Type: application/json
+
 {
   "longUrl": "https://example.com/articles/system-design"
 }</code></pre></div>
 <p>Sample response:</p>
 <div class="code-block"><div class="code-toolbar"><span>HTTP</span><button aria-label="Copy code block 2" data-copy="1" type="button">Copy</button></div><pre><code>HTTP/1.1 201 Created
 Content-Type: application/json
+
 {
   "shortCode": "aB3dE7x",
   "shortUrl": "https://sho.rt/aB3dE7x",
@@ -60,64 +67,44 @@ Content-Type: application/json
 <div class="code-block"><div class="code-toolbar"><span>HTTP</span><button aria-label="Copy code block 4" data-copy="3" type="button">Copy</button></div><pre><code>HTTP/1.1 302 Found
 Location: https://example.com/articles/system-design
 Cache-Control: no-store</code></pre></div>
-<p>The browser follows the <code>Location</code> header. A JSON response is unnecessary. The sample disables client caching so later requests return to the service; cache policy can change with the agreed requirements.<a class="source" href="#source-http">[6]</a></p>
+<p>The browser follows the URL in <code>Location</code>. With <code>no-store</code>, it asks our service again on the next visit.<a class="source" href="#source-http">[6]</a></p>
 <p>Return <code>400</code> for invalid input and <code>404</code> for a confirmed unknown code. If storage is unavailable and we cannot verify the code, return <code>503</code>.</p>
 </section><section id="hld"><h2><span class="section-number">06</span><span>High-level design</span><a class="heading-anchor" href="#hld" aria-label="Link to High-level design">#</a></h2>
-<div class="diagram-slot" id="hld-slot"><a aria-label="Expand High-level URL shortener architecture" class="diagram-open" data-diagram="0" href="../assets/images/starting-architecture.svg"><img alt="High-level URL shortener architecture" class="diagram-image" height="590" loading="lazy" src="../assets/images/starting-architecture.svg" width="900"/><span class="diagram-hint">⤢  Click to explore diagram</span></a></div><p class="caption">A simple starting architecture. Both operations can run on any URL server.</p>
-<h3>Create a link</h3><ol><li>The load balancer routes the request to a URL service.</li><li>The service validates the long URL and generates a short code.</li><li>It writes the mapping with uniqueness enforced by the database.</li><li>It returns the short URL after the mapping is durably stored.</li></ol>
-<h3>Open a link</h3><ol><li>The service looks up the short code in the cache.</li><li>On a cache miss, it reads the database and fills the cache.</li><li>It returns the redirect response.</li></ol>
-<p><strong>Why multiple servers?</strong> We expect 100 redirects for every new link. As traffic grows, we scale horizontally by adding URL servers behind the load balancer. Any server can handle a request because they share Redis and the database.</p>
+<div class="diagram-slot" id="hld-slot"><a aria-label="Expand High-level URL shortener architecture" class="diagram-open" data-diagram="0" href="../assets/images/starting-architecture.svg"><img alt="High-level URL shortener architecture" class="diagram-image" height="590" loading="lazy" src="../assets/images/starting-architecture.svg" width="900"/><span class="diagram-hint">⤢  Click to explore diagram</span></a></div><p class="caption">The load balancer routes POST requests to the creation service and GET requests to the redirect service. <a href="../assets/images/starting-architecture.svg" download>Download SVG</a></p>
+<h3>Write path — Create a link</h3>
+<p>The creation service validates the URL and generates a unique code. It returns the short URL once the database has stored the mapping durably.</p>
+<h3>Read path — Open a link</h3>
+<p>The redirect service looks up the code in Redis. On a miss, it fetches the mapping from the database and caches it. It then redirects the browser.</p>
+<p><strong>Why split the services?</strong> We expect 100 redirects per new link. Most redirects take one cache lookup. Creating a link requires a unique ID and a durable write. Separate pools let us add redirect servers during a traffic spike while keeping creation capacity available.</p>
 <p>Redis serves frequently opened links from memory. The relational database keeps the permanent mapping and enforces unique codes.<a class="source" href="#source-unique">[7]</a></p>
-</section><section id="deep-dives"><h2><span class="section-number">07</span><span>Deep dives</span><a class="heading-anchor" href="#deep-dives" aria-label="Link to Deep dives">#</a></h2>
-<p>We’ll start with a simple design and add components as we find limits.</p>
-<h3 id="code-generation">Deep dive 1: Generating unique short codes</h3>
-<h4>Problem: how short can the code be?</h4>
-<p><strong>Starting approach</strong> — Choose which characters you’ll use, such as digits and letters. Estimate how many links the system will need to store.</p>
-<p><strong>Limitation</strong> — A short code has only so many possible combinations. A three-digit code gives you 1,000 choices, from <code>000</code> to <code>999</code>. If you need more than 1,000 codes, you’ll run out.</p>
-<p><strong>Next approach</strong> — Choose the shortest code length that gives you enough codes for the links you expect, with room for growth.</p>
-<p><strong>Limitation</strong> — Two servers could still pick the same code. We need a way to give every link a unique value.</p>
-<h4 id="math">How many characters do we need?</h4>
-<h5>1. Count the links created in five years</h5>
-<p>Suppose we create an average of <strong>1,000 new links per second</strong>. Each new link needs a code. Redirects use existing codes.</p>
-<p>That gives us 86.4 million new links per day (1,000 × 86,400 seconds). Assume the rate stays constant, we keep every mapping, and each year has 365 days.</p>
-<div class="formula">
-  N = 1,000 × 60 × 60 × 24 × 365 × 5<br>
-  <span class="result">N = 157,680,000,000 links ≈ 157.68 billion</span>
-  <small>Multiply links per second by the number of seconds in five years.</small>
-</div>
-<p>If you already know the five-year total, use it as <strong>N</strong>.</p>
-<h5>2. Count the possible Base62 codes</h5>
-<p>Base62 uses 10 digits, 26 lowercase letters, and 26 uppercase letters. Uppercase and lowercase letters count as different characters.</p>
+</section><section id="deep-dives"><h2><span class="section-number">07</span><span>Deep Dives</span><a class="heading-anchor" href="#deep-dives" aria-label="Link to Deep Dives">#</a></h2>
+<h3 id="code-generation">Deep Dive 1 — Generating unique short codes</h3>
+<h4>How short can the code be?</h4>
+<ul>
+  <li><strong>Starting approach</strong> — Start with digits. Three digits give us 1,000 codes, from <code>000</code> to <code>999</code>.</li>
+  <li><strong>Limitation</strong> — At 1,000 new links per second, we would use all of them in one second.</li>
+  <li><strong>Next approach</strong> — Count how many links we’ll store. Choose the shortest code that fits them and leaves room to grow.</li>
+  <li><strong>Limitation</strong> — Even with enough space, two servers could choose the same code.</li>
+</ul>
+<h4 id="math">How many codes do we need?</h4>
+<p>Only new links need codes. Assume 365 days per year and keep every link for five years.</p>
+<div class="formula">1,000 × 86,400 seconds/day = 86.4 million links/day<br>
+<span class="result">86.4 million × 365 × 5 = 157.68 billion links</span></div>
+<p>Base62 gives each position 62 choices. It uses 10 digits, 26 lowercase letters and 26 uppercase letters.</p>
 <div class="code-block">
   <div class="code-toolbar">
     <span>Plain text</span><button aria-label="Copy code block 5" data-copy="4" type="button">Copy</button>
   </div>
   <pre><code>0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ</code></pre>
 </div>
-<div class="formula">10 + 26 + 26 = 62 characters<br>Codes of length L = 62<sup>L</sup></div>
-<p>Each position has 62 choices. Multiply those choices together to get the total.</p>
+<p>Multiply the choices across all positions. For a code of length L, that gives 62<sup>L</sup> possible codes.</p>
 <ul>
   <li><strong>5 characters</strong> — 62<sup>5</sup> = 916,132,832 ≈ 916 million.</li>
   <li><strong>6 characters</strong> — 62<sup>6</sup> = 56,800,235,584 ≈ 56.8 billion.</li>
   <li><strong>7 characters</strong> — 62<sup>7</sup> = 3,521,614,606,208 ≈ 3.52 trillion.</li>
 </ul>
-<h5>3. Pick the shortest length that fits</h5>
-<p>We need 157.68 billion codes. Six characters give us 56.8 billion. Seven give us 3.52 trillion, so <strong>seven characters</strong> is the shortest length that fits.</p>
-<div class="formula">
-  62<sup>L</sup> ≥ N<br>
-  L = ⌈log<sub>62</sub>(N)⌉ = ⌈ln(N) / ln(62)⌉<br>
-  <span class="result">L = ⌈6.247…⌉ = 7 characters</span>
-  <small>The brackets mean round up to a whole number.</small>
-</div>
-<p>If you expect one billion links, six characters are enough. Five give you only about 916 million codes.</p>
-<h5>4. Find the largest numeric ID that fits</h5>
-<p>If you turn numeric IDs into Base62 codes, start counting at zero. The largest ID is one less than the number of available codes.</p>
-<div class="formula">
-  Largest ID for L characters = 62<sup>L</sup> − 1<br>
-  <span class="result">Largest seven-character ID = 3,521,614,606,207</span>
-</div>
-<p>That ID becomes <code>ZZZZZZZ</code> in our alphabet. We expect to use 157.68 billion IDs, so there is room for growth and reserved IDs. Increase the code length before you reach the limit. Wrapping back to zero or cutting off characters can create duplicates.</p>
-<h5>5. Convert a numeric ID to Base62</h5>
+<p><strong>Seven characters</strong> give us enough room for 157.68 billion links. Counting from zero, the largest ID is 62<sup>7</sup> − 1 = 3,521,614,606,207, or <code>ZZZZZZZ</code>. Increase the length before reaching that limit.</p>
+<h4>How does ID 125 become a code?</h4>
 <p>Divide the ID by 62 and write down the remainder. Repeat with the whole-number result until it reaches zero. Then read the remainders backward.</p>
 <div class="formula">
   125 ÷ 62 = 2, remainder 1<br>
@@ -125,139 +112,157 @@ Cache-Control: no-store</code></pre></div>
   <span class="result">Decimal 125 becomes 21 in Base62.</span>
   <small>Check by calculating 2 × 62 + 1 = 125.</small>
 </div>
-<p>If all codes must be seven characters long, add leading zeros. In this example, <code>21</code> becomes <code>0000021</code>.</p>
-<h5>6. Compare Base62 with hexadecimal</h5>
-<p>Hexadecimal has 16 choices per character. Base62 has 62, so it can represent more values in the same number of characters.</p>
-<div class="formula">
-  7 hex characters give 16<sup>7</sup> = 268,435,456 possible values.<br>
-  7 Base62 characters give 62<sup>7</sup> = 3,521,614,606,208 possible values.
-</div>
-<h4>How do we choose a unique code?</h4>
-<p>Two URLs can share a prefix. A shortened hash or a random code can also repeat. In either case, the database must reject duplicates and the service must try a different value.</p>
-<p>Instead, we’ll give each link a unique number and encode the entire number in Base62. Different numbers produce different codes. Sequential codes are easy to guess. We assume links are public. How do we keep two servers from issuing the same number?</p>
-<h3 id="allocation">Deep dive 2: Allocating IDs across servers</h3>
-<h4>How do we make sure every server issues different IDs?</h4>
+<p>We use exactly seven characters. Add leading zeros to turn <code>21</code> into <code>0000021</code>.</p>
+<h4>How do we avoid duplicate codes?</h4>
 <ul>
-  <li><strong>Starting approach — Use a database sequence.</strong> Let the database assign an ID when a new link is saved. If two servers create links at the same time, the sequence gives them different IDs.</li>
-  <li><strong>Limitation.</strong> Every new link needs an ID before it can be saved. Suppose the sequence can hand out 8,000 IDs per second and 10,000 requests arrive per second. Some requests have to wait. These numbers are just an example. This matters when assigning IDs is what slows down link creation.</li>
-  <li><strong>Next approach — Reserve ID ranges.</strong> Give each server a batch of IDs it can hand out locally. The server asks for a new batch when it runs low. At 10,000 links per second, fully used batches of 10,000 need just one reservation per second on average. Each link still needs a database write.</li>
-  <li><strong>Limitation.</strong> If a server crashes, it can leave some IDs unused. The allocator must remember that it reserved the entire range so it never gives those IDs to another server.</li>
+  <li><strong>Starting approach</strong> — Pick seven random characters or take the first seven characters of a URL hash.</li>
+  <li><strong>Limitation</strong> — Two links can get the same code. If the database rejects a duplicate, we need a fresh candidate.</li>
+  <li><strong>Next approach</strong> — Give each link a unique number and convert the full number to Base62. Different numbers produce different codes.</li>
+  <li><strong>Limitation</strong> — Sequential codes are easy to guess. We also need all servers to agree on which numbers they can use.</li>
 </ul>
-<p>Gaps are fine. If one link gets ID <code>101</code> and the next gets <code>103</code>, both links still work.<a class="source" href="#source-postgres">[3]</a></p>
+<h3 id="allocation">Deep Dive 2 — Allocating IDs across servers</h3>
+<h4>How can several servers create links at the same time?</h4>
 <ul>
-  <li>Server A reserves <code>1–10,000</code>.</li>
-  <li>Server B reserves <code>10,001–20,000</code>.</li>
-  <li>Each server uses a local counter to hand out IDs. Requests that arrive at the same time must still get different IDs.</li>
+  <li><strong>Starting approach</strong> — Let a shared database sequence issue IDs. Two simultaneous requests might get <code>101</code> and <code>102</code>.<a class="source" href="#source-postgres">[3]</a></li>
+<li><strong>Limitation</strong> — We expect 1,000 new links per second. Suppose traffic grows to 10,000 per second and the sequence can issue only 8,000 IDs per second. The queue grows by 2,000 requests every second.</li>
+  <li><strong>Next approach</strong> — Reserve batches of 10,000. Server A gets 1–10,000 and Server B gets 10,001–20,000. Each uses a local counter that gives simultaneous requests different IDs.</li>
+  <li><strong>Limitation</strong> — If A crashes after ID 3,000, leave the rest of its range unused. Gaps are safe. Reusing an ID could send someone to the wrong link.</li>
 </ul>
-<h4>Database-backed ranges</h4>
-<p>Store a counter in the database. To reserve 10,000 IDs, increase the counter by 10,000 in one operation. The server can use the IDs after the database commits the reservation.</p>
-<p>For example, if the counter goes from <code>10,000</code> to <code>20,000</code>, the server gets <code>10,001–20,000</code>.</p>
-<ul>
-  <li><strong>Benefit.</strong> The database keeps track of which ranges it has already reserved.</li>
-  <li><strong>Limitation.</strong> The database updates the same counter one reservation at a time.</li>
-  <li><strong>Next approach.</strong> If servers ask for ranges too often, give them larger batches so they can go longer between requests.</li>
-  <li><strong>Limitation.</strong> A crash can leave more unused IDs when the batch is larger.</li>
-</ul>
-<p>Suppose the database confirms IDs 1–10,000 for Server A and crashes before its replica gets the update. If that replica takes over with a counter of zero, it can give Server B the same IDs. A replacement must have every confirmed reservation.</p>
-<h4>Redis-backed ranges</h4>
-<p>Redis can also reserve a range by increasing a counter in one operation.</p>
+<p>At 10,000 new links per second, fully used batches require one reservation per second on average. Each link still needs a database write.</p>
+<h4>How do we reserve a range safely?</h4>
+<p>Increase a shared database counter by 10,000 in one operation. Use the range only after the database commits. If the reservation times out, request a fresh range.</p>
+<p>Suppose the primary confirms A’s range and crashes before its standby receives the update. A standby that starts at zero could issue A’s range again. The replacement must retain every confirmed reservation.</p>
+<h4>Other ways to issue IDs</h4>
+<p>Redis can reserve a batch with one command.</p>
 <div class="code-block"><div class="code-toolbar"><span>Plain text</span><button aria-label="Copy code block 6" data-copy="5" type="button">Copy</button></div><pre><code>INCRBY link:id_counter 10000</code></pre></div>
-<p>The number Redis returns is the last ID in the range. If it returns <code>20,000</code>, the server gets <code>10,001–20,000</code>.<a class="source" href="#source-incrby">[4]</a></p>
+<p>If Redis returns 20,000, the range is 10,001–20,000.<a class="source" href="#source-incrby">[4]</a> Protect the counter from eviction and resets. Even with <code>WAIT</code>, a failover can lose a confirmed increment.<a class="source" href="#source-replication">[5]</a></p>
+<p>Servers can also combine a timestamp, worker ID and local counter. This requires unique worker IDs and a plan for clocks moving backward. Codes may be longer.</p>
+<p><strong>Our choice</strong> — Start with one shared database sequence across all creation servers and shards. If assigning IDs slows down creation, switch to database-backed ranges. Redis and distributed IDs are alternatives.</p>
+<h3 id="redirects">Deep Dive 3 — Keeping Redis lookups fast</h3>
+<h4>How can Redis handle more reads?</h4>
 <ul>
-  <li><strong>Benefit.</strong> Redis can update the counter quickly.</li>
-  <li><strong>Limitation.</strong> The counter must never expire, be evicted, or reset. Redis may confirm a reservation before its replica gets the update. If that replica takes over, it can start from an older counter value and hand out the same range again.</li>
-  <li><strong>Next approach.</strong> Configure persistence and replication to reduce the chance of losing a reservation.</li>
-  <li><strong>Limitation.</strong> These settings can affect performance. Redis <code>WAIT</code> can help confirm that replicas received the update. A confirmed reservation can still be lost during failover.<a class="source" href="#source-replication">[5]</a></li>
+  <li><strong>Starting approach</strong> — Send all lookups to one Redis primary.</li>
+  <li><strong>Limitation</strong> — At 100,000 redirects per second, even a fast primary may struggle to keep up.</li>
+  <li><strong>Next approach</strong> — Spread reads across the primary and its replicas. Each replica keeps a copy of the data.</li>
+  <li><strong>Limitation</strong> — Updates take time to reach replicas. A missing code may simply be new, so check the database on a cache miss.</li>
 </ul>
-<h4>What should happen when something fails?</h4>
+<h4>What if one link goes viral?</h4>
 <ul>
-  <li><strong>A server crashes.</strong> Leave its unused IDs alone. Reserve a fresh range when the server restarts.</li>
-  <li><strong>A reservation times out.</strong> The allocator may have saved the reservation even though the server got no reply. Ask for a fresh range and use it only after it’s confirmed.</li>
-  <li><strong>The allocator goes offline.</strong> A server can keep using its confirmed range while it can safely save new links. Once the range runs out, it needs a new one.</li>
-  <li><strong>The database rejects a duplicate ID.</strong> Keep a uniqueness constraint on the ID. Investigate how the duplicate was issued.</li>
+<li><strong>Starting approach</strong> — Consider Redis sharding. Each shard stores a different set of codes.</li>
+<li><strong>Limitation</strong> — Suppose one link gets 80,000 of our 100,000 redirects each second. All 80,000 lookups go to the same shard. Adding shards for other codes won’t help. This is a <strong>hot key</strong>.</li>
+<li><strong>Next approach</strong> — Keep popular links in each redirect server’s memory. Repeat visits can skip Redis.<a class="source" href="#source-hotkey">[9]</a></li>
+<li><strong>Limitation</strong> — Local copies take memory and must be refreshed if destinations can change.</li>
 </ul>
-<h4>Another option — Generate IDs on each server</h4>
-<p>A server can build an ID from the current time, its own worker ID, and a local counter. This reduces calls to a central allocator. Each worker needs a unique identifier. The system also needs to handle clocks moving backward and prevent the counter from reusing a value for the same timestamp. The resulting IDs may need longer Base62 codes.</p>
-<p><strong>Proposed choice.</strong> Start with a database sequence. Move to database-backed ranges if measurements show that assigning IDs is slowing down link creation.</p>
-<h3 id="redirects">Deep dive 3 — Keeping Redis lookups fast</h3><h4>What if one link goes viral?</h4>
-<ul>
-  <li><strong>Starting approach</strong> — Look up each code in Redis. If we split Redis across several servers, each code goes to one of them.</li>
-  <li><strong>Limitation</strong> — Suppose one link gets 80,000 of our 100,000 redirects each second. All 80,000 lookups reach the same shard. Adding shards for other codes won’t help. This is a <strong>hot key</strong>.</li>
-  <li><strong>Next approach</strong> — If a few links dominate traffic, keep them in each URL server’s memory. A local hit skips Redis entirely.<a class="source" href="#source-hotkey">[9]</a></li>
-  <li><strong>Limitation</strong> — Every copy takes memory. If links can change, we must refresh or remove those copies.</li>
-  <li><strong>Next approach</strong> — For high read traffic across many links, let URL servers spread reads across Redis replicas.</li>
-  <li><strong>Limitation</strong> — A replica can be behind the primary. A miss may mean the mapping has yet to reach that replica.</li>
-</ul><h4>What if 1,000 requests miss the cache at once?</h4>
+<p><strong>Our choice</strong> — Spread reads across a Redis primary and two read replicas. Each holds the same set of keys. Add local caching if a few links dominate traffic.</p>
+<h4>What if 1,000 requests miss the cache at once?</h4>
 <ul>
   <li><strong>Starting approach</strong> — On a miss, read the database and put the result in Redis.</li>
   <li><strong>Limitation</strong> — When a popular entry expires, 1,000 requests could all read the same row before Redis gets the first result. This burst is a <strong>cache stampede</strong>.</li>
-  <li><strong>Next approach</strong> — On each URL server, let one request fetch the link. Other requests for that code wait and share the result. This is <strong>request coalescing</strong>.<a class="source" href="#source-coalescing">[10]</a></li>
+  <li><strong>Next approach</strong> — On each redirect server, let one request fetch the link. Other requests for that code wait and share the result. This is <strong>request coalescing</strong>.<a class="source" href="#source-coalescing">[10]</a></li>
   <li><strong>Limitation</strong> — Ten servers could still make ten reads for the same burst. If that causes a problem, coordinate across servers and set a timeout in case the first server fails.</li>
 </ul>
-<h3 id="database-scaling">Deep dive 4 — Scaling the mapping database</h3><h4>What if the database gets too many reads?</h4>
+<h3 id="database-scaling">Deep Dive 4 — Scaling the mapping database</h3>
+<h4>What if the database gets too many reads?</h4>
 <ul>
   <li><strong>Starting approach</strong> — Use the short code as the primary key so the database can find a mapping quickly.</li>
   <li><strong>Limitation</strong> — At 100,000 redirects per second, a 99% cache hit rate leaves 1,000 database reads per second. At 95%, that jumps to 5,000.</li>
   <li><strong>Next approach</strong> — If those reads slow down the primary, spread them across read replicas. Each replica holds a copy of the same data.</li>
   <li><strong>Limitation</strong> — A new link may reach the replica late. If the replica misses it, check the primary before returning <code>404</code>.</li>
-</ul><h4>What if the data outgrows one server?</h4>
+</ul>
+<p>At 1,000 reads per second, we’ll try the primary first. A <strong>read replica</strong> shares lookup traffic. A <strong>standby replica</strong> takes over if the primary fails. One replica can do both jobs if configured for both.</p>
+<h4>What if the data outgrows one server?</h4>
 <ul>
   <li><strong>Starting approach</strong> — Start with one database primary and a standby for recovery.</li>
   <li><strong>Limitation</strong> — Each copy holds the entire dataset. Adding copies leaves the primary responsible for every write.</li>
   <li><strong>Next approach</strong> — Split the mappings across database servers. For example, hash the short code to choose a shard. Use the same rule for inserts and lookups so a code always goes to the same shard.</li>
   <li><strong>Limitation</strong> — Changing the number of shards may require moving data. A single popular link still belongs to one shard.</li>
 </ul>
-<h3 id="failures">Deep dive 5 — What happens when a component fails?</h3>
-<h4>Redis goes offline</h4>
-<p>If the primary fails, Redis Sentinel can promote a replica and help clients find it. Clients must be configured separately to spread reads across replicas.<a class="source" href="#source-sentinel">[8]</a></p>
-<p>If all of Redis goes offline, database reads could jump from 1,000 to 100,000 per second. Serve valid local copies, combine requests for the same code and limit how many reads reach the database. Return <code>503</code> when the database cannot safely take more work.</p>
-<h4>The database primary crashes</h4>
-<p>Imagine we return a short URL and the primary fails before its standby receives the mapping. The user’s new link could disappear. To survive that failure, wait until a standby has saved the write before confirming success. Protect ID reservations the same way. This adds latency and can pause writes if the standby is unreachable.</p>
-<h4 id="cap">Two servers lose contact</h4>
-<p>During a network partition, a server may have to choose between answering immediately and checking the latest data. This is the CAP trade-off.<a class="source" href="#source-cap">[1]</a></p>
+<h3 id="failures">Deep Dive 5 — What happens when a component fails?</h3>
+<h4>How do we keep redirects working during an outage?</h4>
 <ul>
-<li><strong>Existing links</strong> — Our destinations never change, so a known mapping is safe to serve. If we cannot verify a missing code, return <code>503</code>.</li>
-<li><strong>New links</strong> — A reserved ID helps only if we can also save the mapping safely. Otherwise, pause creation.</li>
-<li><strong>Optional deletion</strong> — If deletion must take effect immediately, an isolated server may have to stop serving cached links it cannot verify.</li>
+  <li><strong>Starting approach</strong> — Keep copies on Redis read replicas. If the primary fails, Sentinel can promote one and help clients reconnect.<a class="source" href="#source-sentinel">[8]</a></li>
+  <li><strong>Limitation</strong> — If all of Redis goes offline, database reads could jump from 1,000 to 100,000 per second.</li>
+  <li><strong>Next approach</strong> — Serve valid local copies, combine requests for the same link and limit traffic to the database.</li>
+  <li><strong>Limitation</strong> — Uncached links may have to return <code>503</code> until capacity recovers.</li>
 </ul>
-<h3 id="scale">Deep dive 6 — How many servers do we need?</h3>
-<p><strong>Capacity assumptions</strong> — We assume each application server handles 5,000 requests per second, each Redis node handles 100,000 operations per second and each database primary has 25 TB of usable space for mappings.</p>
-<p>Divide the workload by the capacity of one server and round up. Allow one extra application server and one extra Redis node for failures. Give each database shard its own standby.</p>
-<div style="overflow-x:auto">
-<table style="width:100%;text-align:left;border-spacing:0.6em">
-  <thead><tr><th scope="col">Component</th><th scope="col">Calculation</th><th scope="col">Total</th></tr></thead>
+<h4>What if the database primary fails?</h4>
+<ul>
+  <li><strong>Starting approach</strong> — Keep a standby copy of the primary database.</li>
+  <li><strong>Limitation</strong> — Suppose we return a short URL and the primary crashes before the standby saves it. The link can disappear when the standby takes over.</li>
+<li><strong>Next approach</strong> — Use <strong>synchronous replication</strong>. Wait for the standby to save the mapping before returning success. Give ID reservations the same protection.</li>
+  <li><strong>Limitation</strong> — The extra wait slows creation. If the standby goes offline, new links may have to wait.</li>
+</ul>
+<h4>What if the ID allocator goes offline?</h4>
+<p>With a shared sequence, new links must wait for an ID. With reserved ranges, a server that has used 3,000 of its 10,000 IDs can issue the remaining 7,000 while it can safely save mappings. Once it runs out, creation pauses. Existing links can still redirect.</p>
+<h4 id="cap">What if two servers lose contact?</h4>
+<p>A network partition can force a choice between answering immediately and checking the latest data. This is the CAP trade-off.<a class="source" href="#source-cap">[1]</a></p>
+<p>We can redirect a known, permanent link from a local copy. Pause new links if we cannot save them safely. If deletion must take effect immediately, even cached links may need to wait for verification.</p>
+<h3 id="scale">Deep Dive 6 — How many servers do we need?</h3>
+<h4>How do we scale the two paths?</h4>
+<ul>
+<li><strong>Starting approach</strong> — A shared pool can handle both requests.</li>
+<li><strong>Limitation</strong> — When redirects surge, creation requests can end up waiting behind them.</li>
+<li><strong>Next approach</strong> — Use the two pools in the high-level design. Scale each using its own traffic and latency.</li>
+<li><strong>Limitation</strong> — Each pool needs spare capacity. Both services still depend on the mapping database.</li>
+</ul>
+<p><strong>Capacity assumptions</strong> — 5,000 requests/sec per application server, 100,000 operations/sec per Redis node and 25 TB of usable mapping storage per database primary.</p>
+<p>Divide demand by capacity and round up (⌈ ⌉). Add one spare server per application pool, one extra Redis node and one standby per database shard.</p>
+<div class="table-scroll" tabindex="0">
+<table>
+  <thead><tr><th scope="col">Component</th><th scope="col">Calculation</th><th scope="col">Final configuration</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Application</th><td>101,000 ÷ 5,000 → 21 + 1 spare</td><td><strong>22 servers</strong></td></tr>
-    <tr><th scope="row">Redis</th><td>101,000 ÷ 100,000 → 2 + 1 spare</td><td><strong>3 nodes</strong></td></tr>
-    <tr><th scope="row">Database</th><td>78.84 ÷ 25 → 4 shards × 2 copies</td><td><strong>8 nodes</strong></td></tr>
+<tr><th scope="row">Creation</th><td>⌈1,000 ÷ 5,000⌉ + 1</td><td>2 servers</td></tr>
+<tr><th scope="row">Redirects</th><td>⌈100,000 ÷ 5,000⌉ + 1</td><td>21 servers</td></tr>
+<tr><th scope="row">Redis</th><td>⌈101,000 ÷ 100,000⌉ + 1</td><td>1 primary + 2 read replicas</td></tr>
+<tr><th scope="row">Database</th><td>⌈78.84 ÷ 25⌉ × 2</td><td>4 primaries + 4 standby replicas</td></tr>
   </tbody>
 </table>
 </div>
 <ul>
-  <li><strong>Application</strong> — 100,000 redirects + 1,000 new links = 101,000 requests per second.</li>
-  <li><strong>Redis</strong> — At a 99% hit rate, 100,000 lookups lead to 1,000 cache fills per second. Spread reads across one primary and two read replicas. The primary handles fills.</li>
-  <li><strong>Database</strong> — 157.68 billion links × 500 bytes = 78.84 TB after five years. Each of the four shards has one primary and one standby.</li>
+  <li><strong>Application</strong> — 2 creation servers + 21 redirect servers = 23 application servers, including both spares.</li>
+<li><strong>Redis</strong> — Assume every redirect checks Redis. At a 99% hit rate, 100,000 lookups lead to 1,000 cache writes per second. All three nodes serve reads. The primary handles writes.</li>
+  <li><strong>Database</strong> — 157.68 billion links × 500 bytes = 78.84 TB after five years. That’s 19.71 TB per shard before indexes and backups.</li>
 </ul>
-<p>These estimates use average traffic. Check peak demand and test failover before choosing production counts.</p>
+<p>We size application servers and Redis for average traffic, before any savings from local caching. Start with one database pair and grow to four by year five. These estimates assume an even split of traffic and data. Test each service separately at peak load and during failover. A cached redirect and a durable write can have different costs.</p>
 </section><section id="monitoring"><h2><span class="section-number">08</span><span>Monitoring and autoscaling</span><a class="heading-anchor" href="#monitoring" aria-label="Link to Monitoring and autoscaling">#</a></h2>
 <p>Track latency, traffic, errors and resource usage.<a class="source" href="#source-monitoring">[11]</a> Compare redirect p99 with the 100 ms target and successful redirects with the 99.99% availability goal.</p>
 <ul>
-<li>If requests queue up and URL servers are busy, add instances. Set minimum and maximum counts and allow time for new servers to start.<a class="source" href="#source-autoscaling">[12]</a></li>
-<li>If redirects slow down, check cache hit rate, Redis latency and database load before adding URL servers.</li>
+<li>Monitor each service separately. If requests queue up and its servers are busy, add instances to that pool. Set minimum and maximum counts and allow time for new servers to start.<a class="source" href="#source-autoscaling">[12]</a></li>
+<li>If redirects slow down, check cache hit rate, Redis latency and database load before adding redirect servers.</li>
 <li>Watch shard storage and replica lag. Investigate duplicate generated IDs immediately.</li>
 </ul>
 </section><section id="extensions"><h2><span class="section-number">09</span><span>Extensions if required</span><a class="heading-anchor" href="#extensions" aria-label="Link to Extensions if required">#</a></h2>
-<ul><li><strong>Custom aliases:</strong> claim each alias once. Separate them from generated codes or prevent the generator from issuing already claimed aliases.</li>
-<li><strong>Destination updates:</strong> update storage and remove or refresh cached copies, including local caches. Waiting for expiry is acceptable only if a delay is allowed.</li>
-<li><strong>Immediate updates:</strong> prevent an in-flight request from putting an old database value back into the cache after invalidation.</li>
-<li><strong>Expiration and deletion:</strong> check validity on cache hits and database reads. Do not serve expired mappings or reassign deleted codes.</li>
-<li><strong>Analytics:</strong> collect click events asynchronously so reporting work does not delay redirects.</li></ul>
+<div class="table-scroll" tabindex="0">
+<table>
+<thead><tr><th scope="col">Feature</th><th scope="col">Design change</th></tr></thead>
+<tbody>
+<tr><th scope="row">Custom aliases</th><td>Claim each alias once and prevent generated codes from using it.</td></tr>
+<tr><th scope="row">Destination updates</th><td>Refresh cached copies and block older reads from restoring stale values.</td></tr>
+<tr><th scope="row">Expiry or deletion</th><td>Check validity even on cache hits. Keep retired codes reserved.</td></tr>
+<tr><th scope="row">Analytics</th><td>Queue click events so reporting work can happen after the redirect.</td></tr>
+</tbody></table></div>
 </section><section id="final-design"><h2><span class="section-number">10</span><span>Proposed final design</span><a class="heading-anchor" href="#final-design" aria-label="Link to Proposed final design">#</a></h2>
-<p>Use <strong>unique numeric IDs encoded in Base62</strong>, durable mapping storage, and shared Redis caching.</p>
-<div class="diagram-slot" id="final-slot"><a aria-label="Expand Final URL shortener architecture" class="diagram-open" data-diagram="1" href="../assets/images/final-architecture.svg"><img alt="Final URL shortener architecture" class="diagram-image" height="1320" loading="lazy" src="../assets/images/final-architecture.svg" width="1340"/><span class="diagram-hint">⤢  Click to explore diagram</span></a></div><p class="caption">Dashed boxes and asterisks mark conditional scaling additions. Sentinel is a failover component, outside the request path. Database replicas are logical copies of the mapping partitions.</p>
-<p>At the sample average load, start with 22 URL servers and 3 Redis nodes. Grow from one database primary and its standby to four such pairs as storage grows. Revisit these counts when peak measurements are available.</p>
+<div class="table-scroll" tabindex="0">
+<table>
+<thead><tr><th scope="col">Component</th><th scope="col">Design decision</th><th scope="col">Why?</th></tr></thead>
+<tbody>
+<tr><th scope="row">Load balancer</th><td>Route POST to creation and GET to redirects</td><td>Add servers as traffic grows.</td></tr>
+<tr><th scope="row">Application servers</th><td>Use 2 creation servers and 21 redirect servers</td><td>Scale each path independently.</td></tr>
+<tr><th scope="row">Short codes</th><td>Encode the full ID in Base62 and pad to seven characters</td><td>Fit 157.68 billion links with room to grow.</td></tr>
+<tr><th scope="row">ID allocation</th><td>Start with a shared database sequence. Reserve ranges if needed.</td><td>Keep IDs unique across servers and shards.</td></tr>
+<tr><th scope="row">Database</th><td>Use a relational database with a primary key on <code>short_code</code></td><td>Find mappings quickly and reject duplicates.</td></tr>
+<tr><th scope="row">Sharding</th><td>Hash the code to choose a shard as storage grows</td><td>Spread data and writes across primaries.</td></tr>
+<tr><th scope="row">Database replication</th><td>Use one synchronous standby per primary</td><td>Protect confirmed writes during failover.</td></tr>
+<tr><th scope="row">Redis</th><td>Share reads across one primary and two read replicas</td><td>Keep most redirects off the database.</td></tr>
+<tr><th scope="row">Redis Sentinel</th><td>Promote a replica if the primary fails</td><td>Restore cache access after a failure.</td></tr>
+<tr><th scope="row">Local caching</th><td>Keep hot links in memory when needed</td><td>Reduce repeated Redis lookups.</td></tr>
+<tr><th scope="row">Request coalescing</th><td>Share one lookup per code on each server during a burst</td><td>Limit duplicate database reads.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="diagram-slot" id="final-slot"><a aria-label="Expand Final URL shortener architecture" class="diagram-open" data-diagram="1" href="../assets/images/final-architecture.svg"><img alt="Final URL shortener architecture" class="diagram-image" height="1320" loading="lazy" src="../assets/images/final-architecture.svg" width="1340"/><span class="diagram-hint">⤢  Click to explore diagram</span></a></div><p class="caption">Dashed boxes show what we can add as traffic grows. Sentinel monitors Redis and coordinates failover. Each database standby copies one shard. <a href="../assets/images/final-architecture.svg" download>Download SVG</a></p>
 <h3 id="schema">Minimal table for the two core operations</h3>
-<p>Creating a link inserts one row. Opening it looks up that row by its case-sensitive short code. For seven-character codes, pad shorter Base62 values with leading zeros.</p>
+<p>Each submission inserts one row. A redirect looks up that row by its case-sensitive code.</p>
 <div class="code-block">
   <div class="code-toolbar"><span>PostgreSQL</span><button aria-label="Copy code block 7" data-copy="6" type="button">Copy</button></div>
   <pre><code>CREATE TABLE url_mapping (
@@ -266,18 +271,135 @@ Cache-Control: no-store</code></pre></div>
     CHECK (short_code ~ '^[0-9A-Za-z]{7}$')
 );</code></pre>
 </div>
-<p>The primary key indexes the code and prevents duplicates. Several codes can point to the same URL. All URL servers use one shared ID sequence. We only need to store the resulting code in this table.</p>
-</section><section id="quick-revision" class="quick-revision"><h2><span class="section-number">11</span><span>Quick revision notes</span><a class="heading-anchor" href="#quick-revision" aria-label="Link to Quick revision notes">#</a></h2><div class="revision-group"><h3>Interview recap</h3><ul>
-<li><strong>Create</strong> — POST /api/links → unique ID → Base62 → durable insert → 201.</li>
-<li><strong>Redirect</strong> — GET /{code} → Redis → database on miss → 302 with Location.</li>
-<li><strong>Length</strong> — 157.68 billion links in five years fit in seven Base62 characters.</li>
-<li><strong>Allocation</strong> — Start with a sequence. Reserve ranges if ID allocation slows writes.</li>
-<li><strong>Cache</strong> — Cache hot links locally. Combine simultaneous misses for the same link.</li>
-<li><strong>Database</strong> — Replicate for recovery or extra reads. Shard when storage or writes outgrow one primary.</li>
-<li><strong>Failure</strong> — Protect confirmed writes. Limit database traffic during cache outages.</li>
-<li><strong>Scale</strong> — Divide demand by usable capacity, round up and allow for failure. <a href="#scale">Review the example</a>.</li>
-<li><strong>Extensions</strong> — Clarify link ownership, aliases, updates, expiry, deletion and analytics.</li>
-</ul></div></section><section id="sources"><h2><span>Sources</span><a class="heading-anchor" href="#sources" aria-label="Link to Sources">#</a></h2><ol>
+<p>The code already represents the numeric ID, so we store just the code and destination. The primary key indexes each code and rejects duplicates. Several codes can point to the same URL.</p>
+</section><section id="quick-revision" class="quick-revision"><h2><span class="section-number">11</span><span>Quick Revision notes</span><a class="heading-anchor" href="#quick-revision" aria-label="Link to Quick Revision notes">#</a></h2>
+<h3>One-page study guide</h3>
+<div class="diagram-slot" id="guide-slot">
+  <a class="diagram-open" data-diagram="2" href="../assets/images/bitly-study-guide.png" aria-label="Expand the Bitly study guide">
+    <img class="diagram-image" src="../assets/images/bitly-study-guide.png" width="3150" height="2048" loading="lazy" alt="Bitly study guide — creation and redirect services, capacity estimates and six deep dives">
+    <span class="diagram-hint">⤢ Expand study guide</span>
+  </a>
+  <p class="caption"><a href="../assets/images/bitly-study-guide.pdf" download="bitly-study-guide.pdf">Download the one-page study guide (PDF)</a></p>
+</div>
+
+<div class="revision-group">
+<h3>1. Requirements and APIs</h3>
+<ul>
+<li><strong>Functional requirements</strong> — Create short URLs and redirect users to original URLs.</li>
+<li><strong>Traffic</strong> — 1,000 new links/sec and 100,000 redirects/sec.</li>
+<li><strong>Latency</strong> — p99 within 100 ms.</li>
+<li><strong>Availability</strong> — 99.99% redirect availability.</li>
+<li><strong>Uniqueness and durability</strong> — Assign each code once. Confirmed links must survive a database server failure.</li>
+<li><strong>Core entities</strong> — URL mapping and optional User.</li>
+<li><strong>Create</strong> — <code>POST /api/links</code> → Creation service → Generate code → Save on primary and standby → <code>201 Created</code>.</li>
+<li><strong>Redirect</strong> — <code>GET /{code}</code> → Redirect service → Redis → Database on miss → <code>302 Found</code> with <code>Location</code>.</li>
+</ul>
+</div>
+<div class="revision-group">
+<h3>2. Deep Dive 1 — Generating unique short codes</h3>
+<ul>
+<li><strong>Five-year demand</strong> — 1,000 × 86,400 × 365 × 5 = 157.68 billion links.</li>
+<li><strong>Base62</strong> — 10 digits + 26 lowercase + 26 uppercase letters.</li>
+<li><strong>Capacity</strong> — 6 characters = 56.8 billion, 7 characters = 3.52 trillion.</li>
+<li><strong>Chosen length</strong> — Seven characters. Pad with leading zeros, e.g. <code>21</code> becomes <code>0000021</code>.</li>
+<li><strong>Maximum ID</strong> — 62<sup>7</sup> − 1.</li>
+<li><strong>Random codes and shortened hashes</strong> — Can produce duplicates.</li>
+<li><strong>Proposed solution</strong> — Generate unique numeric IDs and encode them in Base62.</li>
+</ul>
+</div>
+<div class="revision-group">
+<h3>3. Deep Dive 2 — Allocating IDs across servers</h3>
+<ul>
+<li><strong>Starting approach</strong> — Use one shared database sequence across all creation servers and shards.</li>
+<li><strong>Limitation</strong> — Individual ID allocation can become a bottleneck.</li>
+<li><strong>Next approach</strong> — If allocation slows down, reserve non-overlapping ranges in the database and issue IDs locally.</li>
+<li><strong>Example</strong> — Server A reserves 1–10,000. Server B reserves 10,001–20,000.</li>
+<li><strong>Limitation</strong> — Crashes can leave gaps. Never reuse IDs or lose confirmed reservations.</li>
+<li><strong>Redis alternative</strong> — <code>INCRBY</code> reserves ranges, but failover can lose confirmed increments.</li>
+<li><strong>Distributed IDs</strong> — Timestamp + worker ID + local counter.</li>
+</ul>
+</div>
+<div class="revision-group">
+<h3>4. Deep Dive 3 — Keeping Redis lookups fast</h3>
+<div class="table-scroll" tabindex="0">
+<table>
+<thead><tr><th scope="col">Problem</th><th scope="col">Solution</th></tr></thead>
+<tbody>
+<tr><td>High read traffic</td><td>Replicate the same keys and spread reads across copies</td></tr>
+<tr><td>Too many keys for one node</td><td>Shard different keys across nodes if needed</td></tr>
+<tr><td>Hot key</td><td>Local application cache</td></tr>
+<tr><td>Cache stampede</td><td>Request coalescing</td></tr>
+<tr><td>Duplicate lookups across servers</td><td>Shared coordination if required</td></tr>
+<tr><td>Stale cached data</td><td>Expiration or invalidation</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="revision-group">
+<h3>5. Deep Dive 4 — Scaling the database</h3>
+<ul>
+<li><strong>Indexed lookups</strong> — Use <code>short_code</code> as the database primary key.</li>
+<li><strong>Read scaling</strong> — Start with primary reads. Add read replicas if needed. Standbys provide failover.</li>
+<li><strong>Replication lag</strong> — Check the primary before returning <code>404</code> after a replica miss.</li>
+<li><strong>Storage and write scaling</strong> — Shard by short code.</li>
+<li><strong>Replication</strong> — Multiple copies of the same data.</li>
+<li><strong>Sharding</strong> — Different portions of the data across servers.</li>
+</ul>
+</div>
+<div class="revision-group">
+<h3>6. Deep Dive 5 — Failures and consistency</h3>
+<div class="table-scroll" tabindex="0">
+<table>
+<thead><tr><th scope="col">Failure</th><th scope="col">Solution</th></tr></thead>
+<tbody>
+<tr><td>Redis primary failure</td><td>Sentinel promotes a replica</td></tr>
+<tr><td>Complete Redis outage</td><td>Local cache, request coalescing and limited database fallback</td></tr>
+<tr><td>Database primary failure</td><td>Use synchronous replication to protect confirmed mappings and ID reservations</td></tr>
+<tr><td>ID allocator failure</td><td>Use remaining confirmed IDs while writes are safe. Pause creation when IDs run out.</td></tr>
+<tr><td>Network partition</td><td>Serve valid known mappings and pause unsafe writes</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>CAP trade-off</strong> — Prioritise availability for existing immutable links and consistency for new code assignments.</li>
+<li><strong>404</strong> — Confirmed unknown code.</li>
+<li><strong>503</strong> — Temporarily unable to verify or serve the request.</li>
+</ul>
+</div>
+<div class="revision-group">
+<h3>7. Deep Dive 6 — Capacity estimation</h3>
+<p><strong>Capacity assumptions</strong> — 5,000 requests/sec per application server, 100,000 operations/sec per Redis node and 25 TB of usable mapping storage per database primary.</p>
+<div class="table-scroll" tabindex="0">
+<table>
+<thead><tr><th scope="col">Component</th><th scope="col">Calculation</th><th scope="col">Final configuration</th></tr></thead>
+<tbody>
+<tr><th scope="row">Creation</th><td>⌈1,000 ÷ 5,000⌉ + 1</td><td>2 servers</td></tr>
+<tr><th scope="row">Redirects</th><td>⌈100,000 ÷ 5,000⌉ + 1</td><td>21 servers</td></tr>
+<tr><th scope="row">Redis</th><td>⌈101,000 ÷ 100,000⌉ + 1</td><td>1 primary + 2 read replicas</td></tr>
+<tr><th scope="row">Database</th><td>⌈78.84 ÷ 25⌉ × 2</td><td>4 primaries + 4 standby replicas</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Storage</strong> — 157.68 billion × 500 bytes = 78.84 TB.</li>
+<li><strong>99% cache hit rate</strong> — 100,000 lookups/sec leave 1,000 database reads and 1,000 cache writes per second.</li>
+<li><strong>Horizontal scaling</strong> — Scale the two pools independently. The 23 application servers include one spare per pool.</li>
+<li><strong>Capacity planning</strong> — Use average traffic and five-year storage. Test peaks and failover.</li>
+</ul>
+</div>
+<div class="revision-group">
+<h3>8. Monitoring and optional extensions</h3>
+<ul>
+<li><strong>Golden signals</strong> — Latency, traffic, errors and saturation.</li>
+<li><strong>Additional metrics</strong> — Cache hit rate, replication lag, storage usage and duplicate IDs.</li>
+<li><strong>Autoscaling</strong> — Scale the component experiencing the bottleneck.</li>
+<li><strong>Custom aliases</strong> — Enforce uniqueness.</li>
+<li><strong>Destination updates</strong> — Invalidate cached mappings.</li>
+<li><strong>Expiration and deletion</strong> — Check validity and prevent code reuse.</li>
+<li><strong>Analytics</strong> — Process click events asynchronously.</li>
+</ul>
+</div>
+</section><section id="sources"><h2><span>Sources</span><a class="heading-anchor" href="#sources" aria-label="Link to Sources">#</a></h2><ol>
 <li id="source-cap"><a href="https://cs.nyu.edu/~apanda/classes/sp25/papers/gilbert02brewers.pdf">Gilbert &amp; Lynch — CAP theorem</a>.</li>
 <li id="source-sizing"><a href="https://www.hellointerview.com/learn/system-design/in-a-hurry/core-concepts">Hello Interview — Core Concepts, Numbers to Know</a>.</li>
 <li id="source-postgres"><a href="https://www.postgresql.org/docs/18/functions-sequence.html">PostgreSQL — sequence functions</a>.</li>
